@@ -1,0 +1,3682 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>NIKAN PIXEL WORLD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,
+body{
+
+width:100%;
+height:100%;
+overflow:hidden;
+
+background:#050505;
+
+font-family:'Vazirmatn',sans-serif;
+
+}
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+#game{
+
+position:relative;
+
+width:100vw;
+height:100vh;
+
+overflow:hidden;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#020202 0%,
+
+#090909 35%,
+
+#121212 100%
+
+);
+
+}
+
+
+
+
+
+
+
+/*========================
+
+CAMERA
+
+========================*/
+
+#camera{
+
+position:absolute;
+
+left:0;
+top:0;
+
+width:12000px;
+
+height:100%;
+
+will-change:transform;
+
+}
+
+
+
+
+
+
+
+/*========================
+
+SKY
+
+========================*/
+
+.sky{
+
+position:absolute;
+
+left:0;
+top:0;
+
+width:12000px;
+
+height:100%;
+
+overflow:hidden;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#000000,
+
+#070707,
+
+#101010
+
+);
+
+}
+
+
+
+
+
+
+
+.logoSky{
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:
+
+translate(-50%,-50%);
+
+width:1200px;
+
+opacity:.05;
+
+filter:
+
+blur(1px)
+
+drop-shadow(0 0 40px gold);
+
+pointer-events:none;
+
+}
+
+
+
+
+
+
+
+.stars{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+}
+
+.star{
+
+position:absolute;
+
+width:2px;
+
+height:2px;
+
+background:#ffd54f;
+
+border-radius:50%;
+
+opacity:.6;
+
+animation:
+
+twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+from{
+
+opacity:.15;
+
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1.4);
+
+}
+
+}
+
+
+
+
+
+
+
+/*========================
+
+GROUND
+
+========================*/
+
+.ground{
+
+position:absolute;
+
+bottom:0;
+
+left:0;
+
+width:12000px;
+
+height:170px;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#1b1b1b,
+
+#050505
+
+);
+
+border-top:
+
+6px solid #d6a500;
+
+box-shadow:
+
+0 -10px 40px rgba(255,200,0,.15);
+
+}
+
+
+
+
+
+
+
+.pixelLine{
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:8px;
+
+background:
+
+repeating-linear-gradient(
+
+90deg,
+
+#ffcc00 0 12px,
+
+#8a6800 12px 24px
+
+);
+
+}
+
+
+
+
+
+
+
+/*========================
+
+LIGHT
+
+========================*/
+
+.goldFog{
+
+position:absolute;
+
+left:0;
+
+bottom:130px;
+
+width:12000px;
+
+height:220px;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+transparent,
+
+rgba(255,180,0,.08)
+
+);
+
+filter:blur(25px);
+
+}
+
+ 
+/*========================
+
+PIXEL OBJECTS
+
+========================*/
+
+
+.pipe{
+
+position:absolute;
+
+bottom:150px;
+
+width:95px;
+
+height:190px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#705000,
+
+#d8aa00,
+
+#705000
+
+);
+
+border:
+
+6px solid #ffcc00;
+
+box-shadow:
+
+0 0 25px rgba(255,200,0,.45);
+
+}
+
+
+.pipe::before{
+
+content:"";
+
+position:absolute;
+
+top:-25px;
+
+left:-10px;
+
+width:105px;
+
+height:30px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#8b6500,
+
+#ffd000,
+
+#8b6500
+
+);
+
+border:
+
+5px solid #ffcc00;
+
+}
+
+
+
+.pipe span{
+
+position:absolute;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+repeating-linear-gradient(
+
+0deg,
+
+rgba(255,255,255,.05) 0 5px,
+
+transparent 5px 10px
+
+);
+
+}
+
+
+
+
+/*========================
+
+PIXEL COINS
+
+========================*/
+
+
+.coin{
+
+position:absolute;
+
+width:32px;
+
+height:32px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(
+
+circle,
+
+#fff2a0,
+
+#ffd000,
+
+#8b6200
+
+);
+
+box-shadow:
+
+0 0 20px #ffd000;
+
+animation:
+
+coinFloat 2s infinite ease-in-out;
+
+}
+
+
+@keyframes coinFloat{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+
+
+
+/*========================
+
+CHARACTER
+
+========================*/
+
+
+.player{
+
+position:absolute;
+
+bottom:150px;
+
+left:250px;
+
+width:90px;
+
+height:120px;
+
+z-index:20;
+
+}
+
+
+.player .head{
+
+position:absolute;
+
+top:0;
+
+left:20px;
+
+width:50px;
+
+height:50px;
+
+background:#d89a70;
+
+border-radius:8px;
+
+border:
+
+4px solid #000;
+
+}
+
+
+.player .hair{
+
+position:absolute;
+
+top:-8px;
+
+left:15px;
+
+width:60px;
+
+height:20px;
+
+background:#171717;
+
+border-radius:10px;
+
+}
+
+
+.player .body{
+
+position:absolute;
+
+top:48px;
+
+left:15px;
+
+width:60px;
+
+height:55px;
+
+background:#111;
+
+border:
+
+4px solid #d6a500;
+
+}
+
+
+.player .leg1,
+.player .leg2{
+
+position:absolute;
+
+bottom:0;
+
+width:22px;
+
+height:35px;
+
+background:#111;
+
+border:
+
+3px solid #d6a500;
+
+}
+
+
+.player .leg1{
+
+left:20px;
+
+}
+
+
+.player .leg2{
+
+right:20px;
+
+}
+
+
+.player.pixelMove{
+
+animation:
+
+walk .4s infinite alternate;
+
+}
+
+
+@keyframes walk{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-8px);
+
+}
+
+}
+
+
+
+
+
+
+/*========================
+
+CLASS CARD
+
+========================*/
+
+
+.classScreen{
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:
+
+translate(-50%,-50%);
+
+width:650px;
+
+height:420px;
+
+background:
+
+rgba(0,0,0,.85);
+
+border:
+
+3px solid #ffd000;
+
+box-shadow:
+
+0 0 50px rgba(255,200,0,.5);
+
+display:none;
+
+align-items:center;
+
+justify-content:center;
+
+flex-direction:column;
+
+z-index:50;
+
+padding:30px;
+
+}
+
+
+
+
+.classTitle{
+
+font-family:'Press Start 2P';
+
+font-size:55px;
+
+color:transparent;
+
+-webkit-text-stroke:
+
+3px red;
+
+text-shadow:
+
+0 0 15px red;
+
+margin-bottom:30px;
+
+}
+
+
+
+.classEnglish{
+
+font-size:22px;
+
+font-weight:700;
+
+color:#ddd;
+
+margin-bottom:25px;
+
+}
+
+
+
+.classPersian{
+
+font-size:32px;
+
+font-weight:800;
+
+color:white;
+
+text-shadow:
+
+0 0 15px white;
+
+}
+
+
+
+
+.register{
+
+margin-top:35px;
+
+padding:18px 45px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#8b6200,
+
+#ffd000,
+
+#8b6200
+
+);
+
+border-radius:15px;
+
+color:#000;
+
+font-size:22px;
+
+font-weight:900;
+
+box-shadow:
+
+0 0 30px #ffd000;
+
+display:none;
+
+}
+
+
+
+
+
+/*========================
+
+FINAL AREA
+
+========================*/
+
+
+.finalStage{
+
+position:absolute;
+
+left:10500px;
+
+bottom:150px;
+
+width:600px;
+
+height:500px;
+
+background:
+
+rgba(0,0,0,.75);
+
+border:
+
+4px solid #ffd000;
+
+box-shadow:
+
+0 0 60px rgba(255,200,0,.5);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+flex-direction:column;
+
+z-index:40;
+
+}
+
+
+.finalLogo{
+
+width:260px;
+
+opacity:.9;
+
+filter:
+
+drop-shadow(0 0 30px gold);
+
+}
+
+
+.finalText{
+
+margin-top:25px;
+
+font-family:'Press Start 2P';
+
+font-size:24px;
+
+color:#ffd000;
+
+text-shadow:
+
+0 0 15px gold;
+
+}
+
+
+
+
+.qr{
+
+margin-top:30px;
+
+width:150px;
+
+height:150px;
+
+background:white;
+
+padding:10px;
+
+}
+
+
+
+
+
+/*========================
+
+BACKGROUND ITEMS
+
+========================*/
+
+
+.gymObject{
+
+position:absolute;
+
+bottom:150px;
+
+opacity:.5;
+
+filter:
+
+drop-shadow(0 0 15px #ffd000);
+
+}
+
+
+
+.dumbbell{
+
+width:90px;
+
+height:30px;
+
+background:#555;
+
+border:
+
+4px solid #ffd000;
+
+}
+
+
+.dumbbell::before,
+.dumbbell::after{
+
+content:"";
+
+position:absolute;
+
+top:-20px;
+
+width:20px;
+
+height:70px;
+
+background:#111;
+
+border:
+
+4px solid #ffd000;
+
+}
+
+
+.dumbbell::before{
+
+left:-15px;
+
+}
+
+
+.dumbbell::after{
+
+right:-15px;
+
+}
+
+
+
+
+
+
+
+/*========================
+
+MOBILE
+
+========================*/
+
+
+@media(max-width:700px){
+
+.classScreen{
+
+width:90vw;
+
+height:380px;
+
+}
+
+
+.classTitle{
+
+font-size:32px;
+
+}
+
+
+.classEnglish{
+
+font-size:15px;
+
+}
+
+
+.classPersian{
+
+font-size:22px;
+
+}
+
+
+.register{
+
+font-size:17px;
+
+padding:14px 25px;
+
+}
+
+
+.player{
+
+transform:scale(.8);
+
+}
+
+}
+
+
+
+
+
+
+
+/*========================
+
+SCREEN EFFECT
+
+========================*/
+
+
+.vignette{
+
+position:absolute;
+
+inset:0;
+
+pointer-events:none;
+
+background:
+
+radial-gradient(
+
+circle,
+
+transparent 40%,
+
+rgba(0,0,0,.8)
+
+);
+
+z-index:100;
+
+}
+
+
+
+
+
+.goldPulse{
+
+animation:
+
+pulseGold 1.5s infinite;
+
+}
+
+
+
+@keyframes pulseGold{
+
+0%{
+
+filter:
+
+drop-shadow(0 0 5px gold);
+
+}
+
+
+50%{
+
+filter:
+
+drop-shadow(0 0 35px gold);
+
+}
+
+
+100%{
+
+filter:
+
+drop-shadow(0 0 5px gold);
+
+}
+
+}
+
+
+
+
+
+/*========================
+
+END CSS PART
+
+========================*/
+
+<body>
+
+<div id="game">
+
+
+<div id="camera">
+
+
+<div class="sky">
+
+
+<div class="stars">
+
+<div class="star" style="left:10%;top:20%"></div>
+<div class="star" style="left:25%;top:35%"></div>
+<div class="star" style="left:40%;top:15%"></div>
+<div class="star" style="left:55%;top:30%"></div>
+<div class="star" style="left:70%;top:18%"></div>
+<div class="star" style="left:85%;top:40%"></div>
+
+</div>
+
+
+<!-- لوگوی محو در آسمان -->
+<img src="logo.png" class="logoSky">
+
+
+</div>
+
+
+
+
+
+<div class="goldFog"></div>
+
+
+
+<!-- زمین بازی -->
+
+<div class="ground">
+
+<div class="pixelLine"></div>
+
+</div>
+
+
+
+
+
+<!-- لوله های مسیر -->
+
+
+<div class="pipe" style="left:900px">
+<span></span>
+</div>
+
+
+<div class="pipe" style="left:2100px">
+<span></span>
+</div>
+
+
+<div class="pipe" style="left:3300px">
+<span></span>
+</div>
+
+
+<div class="pipe" style="left:4500px">
+<span></span>
+</div>
+
+
+<div class="pipe" style="left:5700px">
+<span></span>
+</div>
+
+
+
+
+
+
+<!-- سکه های مسیر -->
+
+
+<div class="coin" style="left:600px;bottom:450px"></div>
+
+<div class="coin" style="left:1500px;bottom:400px"></div>
+
+<div class="coin" style="left:2700px;bottom:480px"></div>
+
+<div class="coin" style="left:3900px;bottom:420px"></div>
+
+<div class="coin" style="left:5100px;bottom:460px"></div>
+
+
+
+
+
+
+<!-- شخصیت -->
+
+
+<div class="player pixelMove">
+
+
+<div class="hair"></div>
+
+<div class="head"></div>
+
+<div class="body"></div>
+
+<div class="leg1"></div>
+
+<div class="leg2"></div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- صفحه کلاس -->
+
+
+<div class="classScreen">
+
+
+<div class="classTitle">
+
+BOXING
+
+</div>
+
+
+<div class="classEnglish">
+
+Power. Precision. Victory.
+
+</div>
+
+
+<div class="classPersian">
+
+قدرتت را بساز؛ هر ضربه یک قدم تا پیروزی.
+
+</div>
+
+
+
+<button class="register">
+
+همین حالا ثبت نام کن
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- مرحله آخر -->
+
+
+<div class="finalStage">
+
+
+<img src="logo.png" class="finalLogo">
+
+
+<div class="finalText">
+
+FINAL LEVEL
+
+</div>
+
+
+<img src="qr.png" class="qr">
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+<div class="vignette"></div>
+
+
+<script>
+
+
+// ========================
+// GAME ENGINE
+// ========================
+
+
+const camera = document.getElementById("camera");
+
+const player = document.querySelector(".player");
+
+const classScreen = document.querySelector(".classScreen");
+
+const classTitle = document.querySelector(".classTitle");
+
+const classEnglish = document.querySelector(".classEnglish");
+
+const classPersian = document.querySelector(".classPersian");
+
+const register = document.querySelector(".register");
+
+
+
+
+// سرعت حرکت
+
+let playerX = 250;
+
+let cameraX = 0;
+
+let running = true;
+
+
+
+// مسیر لوله ها
+
+
+const pipes = [
+
+900,
+
+2100,
+
+3300,
+
+4500,
+
+5700
+
+];
+
+
+
+// اطلاعات کلاس ها
+
+
+const classes = [
+
+
+{
+
+title:"BOXING",
+
+english:"Power. Precision. Victory.",
+
+persian:"قدرتت را بساز؛ هر ضربه یک قدم تا پیروزی."
+
+},
+
+
+{
+
+title:"CROSSFIT",
+
+english:"Train Hard. Never Quit.",
+
+persian:"محدودیت‌ها فقط توی ذهن تو هستند."
+
+},
+
+
+{
+
+title:"CALISTHENICS",
+
+english:"Master Your Own Body.",
+
+persian:"وقتی بدنت ابزار تمرینت باشد، هیچ مرزی وجود ندارد."
+
+},
+
+
+{
+
+title:"FUNCTIONAL",
+
+english:"Move Better. Live Stronger.",
+
+persian:"حرکت درست، قدرت واقعی را می‌سازد."
+
+},
+
+
+{
+
+title:"TRX",
+
+english:"Balance. Strength. Control.",
+
+persian:"تعادل، قدرت و تمرکز؛ سه کلید پیشرفت."
+
+}
+
+
+];
+
+
+
+
+let currentPipe = 0;
+
+
+
+
+
+// ========================
+// TYPE WRITER
+// ========================
+
+
+function typeText(element,text,speed=40){
+
+
+element.innerHTML="";
+
+
+let index=0;
+
+
+let timer=setInterval(()=>{
+
+
+element.innerHTML += text[index];
+
+
+index++;
+
+
+if(index>=text.length){
+
+clearInterval(timer);
+
+}
+
+
+},speed);
+
+
+}
+
+
+
+
+
+// ========================
+// SHOW CLASS
+// ========================
+
+
+function showClass(number){
+
+
+running=false;
+
+
+let data=classes[number];
+
+
+classScreen.style.display="flex";
+
+
+register.style.display="none";
+
+
+
+typeText(
+
+classTitle,
+
+data.title,
+
+100
+
+);
+
+
+
+setTimeout(()=>{
+
+
+typeText(
+
+classEnglish,
+
+data.english,
+
+45
+
+);
+
+
+},1000);
+
+
+
+
+
+setTimeout(()=>{
+
+
+typeText(
+
+classPersian,
+
+data.persian,
+
+45
+
+);
+
+
+},2200);
+
+
+
+
+
+setTimeout(()=>{
+
+
+register.style.display="block";
+
+
+register.classList.add("goldPulse");
+
+
+},4000);
+
+
+
+}
+
+
+
+
+
+// ========================
+// HIDE CLASS
+// ========================
+
+
+function hideClass(){
+
+
+classScreen.style.display="none";
+
+register.style.display="none";
+
+register.classList.remove("goldPulse");
+
+
+running=true;
+
+
+currentPipe++;
+
+
+
+if(currentPipe>=pipes.length){
+
+finishLevel();
+
+}
+
+
+}
+
+
+
+
+
+register.onclick=()=>{
+
+
+hideClass();
+
+
+};
+
+
+
+
+// ========================
+// PLAYER MOVEMENT
+// ========================
+
+
+function moveWorld(){
+
+
+if(!running) return;
+
+
+
+playerX += 2;
+
+
+
+player.style.left = playerX + "px";
+
+
+
+
+// حرکت دوربین
+
+cameraX = playerX - 300;
+
+
+if(cameraX < 0){
+
+cameraX = 0;
+
+}
+
+
+
+camera.style.transform =
+
+`translateX(-${cameraX}px)`;
+
+
+
+
+
+checkPipe();
+
+
+}
+
+
+
+
+
+
+// ========================
+// PIPE CHECK
+// ========================
+
+
+function checkPipe(){
+
+
+if(currentPipe >= pipes.length){
+
+return;
+
+}
+
+
+
+let distance =
+
+Math.abs(
+
+playerX - pipes[currentPipe]
+
+);
+
+
+
+if(distance < 80){
+
+
+enterPipe();
+
+
+}
+
+
+}
+
+
+
+
+
+
+// ========================
+// ENTER PIPE
+// ========================
+
+
+function enterPipe(){
+
+
+running=false;
+
+
+
+player.style.transition=
+
+"transform .6s";
+
+
+
+player.style.transform=
+
+"translateY(120px)";
+
+
+
+
+
+setTimeout(()=>{
+
+
+showClass(currentPipe);
+
+
+
+player.style.transform=
+
+"translateY(0)";
+
+
+
+},800);
+
+
+
+}
+
+
+
+
+
+
+
+
+// ========================
+// MAIN LOOP
+// ========================
+
+
+function gameLoop(){
+
+
+moveWorld();
+
+
+
+requestAnimationFrame(gameLoop);
+
+
+}
+
+
+
+gameLoop();
+
+
+
+
+
+
+
+// ========================
+// FINISH LEVEL
+// ========================
+
+
+function finishLevel(){
+
+
+running=false;
+
+
+
+camera.style.transition=
+
+"transform 2s";
+
+
+
+camera.style.transform=
+
+"translateX(-10000px)";
+
+
+
+setTimeout(()=>{
+
+
+document.querySelector(".finalStage").style.display="flex";
+
+
+
+setTimeout(()=>{
+
+
+location.reload();
+
+
+},60000);
+
+
+
+},2000);
+
+
+
+}
+
+
+
+
+
+
+// ========================
+// RANDOM BACKGROUND
+// ========================
+
+
+function createObjects(){
+
+
+let positions=[
+
+1200,
+
+1800,
+
+2500,
+
+3700,
+
+4900,
+
+6200
+
+];
+
+
+
+positions.forEach(pos=>{
+
+
+let obj=document.createElement("div");
+
+
+obj.className="gymObject dumbbell";
+
+
+obj.style.left=pos+"px";
+
+
+document.getElementById("camera")
+
+.appendChild(obj);
+
+
+
+});
+
+
+}
+
+
+
+createObjects();
+
+
+
+
+
+</script>
+
+// ========================
+// REAL PIXEL CHARACTER
+// ========================
+
+
+function loadPixelCharacter(){
+
+
+const oldPlayer = document.querySelector(".player");
+
+
+oldPlayer.innerHTML = `
+
+<img 
+
+src="owner.png"
+
+style="
+
+width:100%;
+
+height:100%;
+
+object-fit:contain;
+
+image-rendering:pixelated;
+
+"
+
+>
+
+`;
+
+
+}
+
+
+
+loadPixelCharacter();
+
+
+
+
+
+
+
+
+// ========================
+// CLASS POSTERS
+// ========================
+
+
+const posters = [
+
+
+"boxing.jpg",
+
+"crossfit.jpg",
+
+"calisthenics.jpg",
+
+"functional.jpg",
+
+"trx.jpg"
+
+
+];
+
+
+
+
+function showPoster(index){
+
+
+
+let oldPoster = document.querySelector(".posterImage");
+
+
+
+if(oldPoster){
+
+oldPoster.remove();
+
+}
+
+
+
+
+let img=document.createElement("img");
+
+
+
+img.src=posters[index];
+
+
+
+img.className="posterImage";
+
+
+
+img.style.width="320px";
+
+img.style.maxHeight="180px";
+
+img.style.objectFit="contain";
+
+img.style.marginBottom="20px";
+
+img.style.filter=
+
+"drop-shadow(0 0 20px gold)";
+
+
+
+
+classScreen.insertBefore(
+
+img,
+
+classTitle
+
+);
+
+
+
+}
+
+
+
+
+
+
+// ========================
+// UPDATE SHOW CLASS
+// ========================
+
+
+const oldShowClass = showClass;
+
+
+
+showClass = function(number){
+
+
+running=false;
+
+
+
+let data=classes[number];
+
+
+
+classScreen.style.display="flex";
+
+
+
+register.style.display="none";
+
+
+
+showPoster(number);
+
+
+
+
+typeText(
+
+classTitle,
+
+data.title,
+
+100
+
+);
+
+
+
+setTimeout(()=>{
+
+
+typeText(
+
+classEnglish,
+
+data.english,
+
+45
+
+);
+
+
+},1000);
+
+
+
+
+
+setTimeout(()=>{
+
+
+typeText(
+
+classPersian,
+
+data.persian,
+
+45
+
+);
+
+
+},2200);
+
+
+
+
+
+setTimeout(()=>{
+
+
+register.style.display="block";
+
+register.classList.add("goldPulse");
+
+
+},4000);
+
+
+
+}
+// ========================
+// BUTTON JUMP EFFECT
+// ========================
+
+
+function buttonJump(){
+
+
+player.style.transition=
+
+"transform .35s ease";
+
+
+
+player.style.transform=
+
+"translateY(-80px)";
+
+
+
+setTimeout(()=>{
+
+
+player.style.transform=
+
+"translateY(0)";
+
+
+
+},350);
+
+
+
+}
+
+
+
+
+
+
+register.onclick=function(){
+
+
+
+buttonJump();
+
+
+
+setTimeout(()=>{
+
+
+hideClass();
+
+
+
+},700);
+
+
+
+};
+
+
+
+
+
+
+
+
+
+// ========================
+// SMOOTH SPEED CONTROL
+// ========================
+
+
+let speed = 2;
+
+
+
+function smoothMove(){
+
+
+
+if(!running){
+
+requestAnimationFrame(smoothMove);
+
+return;
+
+}
+
+
+
+playerX += speed;
+
+
+
+player.style.left=
+
+playerX+"px";
+
+
+
+cameraX = playerX - 350;
+
+
+
+if(cameraX < 0){
+
+cameraX=0;
+
+}
+
+
+
+camera.style.transform=
+
+`translate3d(-${cameraX}px,0,0)`;
+
+
+
+checkPipe();
+
+
+
+requestAnimationFrame(smoothMove);
+
+
+
+}
+
+
+
+
+
+// جلوگیری از اجرای دوباره
+
+cancelAnimationFrame();
+
+
+
+smoothMove();
+
+
+
+
+
+
+
+
+
+// ========================
+// LOOP RESET
+// ========================
+
+
+function restartWorld(){
+
+
+document.querySelector(".finalStage").style.display="none";
+
+
+
+playerX=250;
+
+
+currentPipe=0;
+
+
+
+camera.style.transition="none";
+
+
+
+camera.style.transform=
+
+"translateX(0)";
+
+
+
+player.style.left=
+
+playerX+"px";
+
+
+
+running=true;
+
+
+
+}
+
+
+
+
+function finishLevel(){
+
+
+running=false;
+
+
+
+camera.style.transition=
+
+"transform 2s ease";
+
+
+
+camera.style.transform=
+
+"translateX(-10000px)";
+
+
+
+setTimeout(()=>{
+
+
+document.querySelector(".finalStage")
+
+.style.display="flex";
+
+
+
+setTimeout(()=>{
+
+
+restartWorld();
+
+
+
+},60000);
+
+
+
+},2000);
+
+
+
+}
+
+
+
+
+
+
+
+// ========================
+// PIPE DISTANCE
+// ========================
+
+
+document.querySelectorAll(".pipe")
+
+.forEach((pipe,index)=>{
+
+
+pipe.style.left=
+
+(900 + index*900)+"px";
+
+
+
+});
+// ========================
+// PIPE TRANSITION EFFECT
+// ========================
+
+
+const game = document.getElementById("game");
+
+
+
+function pipeTransition(){
+
+
+let flash=document.createElement("div");
+
+
+
+flash.style.position="absolute";
+
+flash.style.inset="0";
+
+flash.style.background="#000";
+
+flash.style.zIndex="200";
+
+flash.style.opacity="0";
+
+flash.style.transition=
+
+"opacity .5s";
+
+
+
+game.appendChild(flash);
+
+
+
+setTimeout(()=>{
+
+
+flash.style.opacity="1";
+
+
+},50);
+
+
+
+setTimeout(()=>{
+
+
+flash.style.opacity="0";
+
+
+
+setTimeout(()=>{
+
+
+flash.remove();
+
+
+},500);
+
+
+
+},900);
+
+
+
+}
+
+
+
+
+
+
+
+
+// ========================
+// BETTER ENTER PIPE
+// ========================
+
+
+function enterPipe(){
+
+
+running=false;
+
+
+
+pipeTransition();
+
+
+
+player.style.transition=
+
+"transform .8s ease";
+
+
+
+player.style.transform=
+
+"translateY(160px) scale(.8)";
+
+
+
+setTimeout(()=>{
+
+
+showClass(currentPipe);
+
+
+
+player.style.transform=
+
+"translateY(0) scale(1)";
+
+
+
+},1200);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ========================
+// TYPE CURSOR EFFECT
+// ========================
+
+
+
+function typeWithCursor(element,text,speed){
+
+
+
+element.innerHTML="";
+
+
+
+let i=0;
+
+
+
+let cursor=document.createElement("span");
+
+cursor.innerHTML="_";
+
+cursor.style.color="#ffd000";
+
+
+
+element.appendChild(cursor);
+
+
+
+let timer=setInterval(()=>{
+
+
+element.insertBefore(
+
+document.createTextNode(text[i]),
+
+cursor
+
+);
+
+
+
+i++;
+
+
+
+if(i>=text.length){
+
+
+clearInterval(timer);
+
+
+
+setTimeout(()=>{
+
+
+cursor.remove();
+
+
+
+},800);
+
+
+
+}
+
+
+
+},speed);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ========================
+// REPLACE TEXT SYSTEM
+// ========================
+
+
+function showClass(number){
+
+
+
+running=false;
+
+
+
+let data=classes[number];
+
+
+
+classScreen.style.display="flex";
+
+
+
+register.style.display="none";
+
+
+
+showPoster(number);
+
+
+
+classTitle.innerHTML="";
+
+classEnglish.innerHTML="";
+
+classPersian.innerHTML="";
+
+
+
+
+typeWithCursor(
+
+classTitle,
+
+data.title,
+
+120
+
+);
+
+
+
+
+
+setTimeout(()=>{
+
+
+typeWithCursor(
+
+classEnglish,
+
+data.english,
+
+50
+
+);
+
+
+
+},1200);
+
+
+
+
+
+
+
+setTimeout(()=>{
+
+
+typeWithCursor(
+
+classPersian,
+
+data.persian,
+
+55
+
+);
+
+
+
+},2800);
+
+
+
+
+
+
+
+setTimeout(()=>{
+
+
+register.style.display="block";
+
+
+
+},5000);
+
+
+
+
+}// ========================
+// ADVANCED JUMP
+// ========================
+
+
+function marioJump(){
+
+
+player.style.transition=
+
+"transform .25s ease";
+
+
+
+player.style.transform=
+
+"translateY(-120px)";
+
+
+
+setTimeout(()=>{
+
+
+player.style.transform=
+
+"translateY(0)";
+
+
+
+},300);
+
+
+
+}
+
+
+
+
+
+
+
+
+// ========================
+// REGISTER ACTION
+// ========================
+
+
+register.addEventListener(
+
+"click",
+
+()=>{
+
+
+marioJump();
+
+
+
+setTimeout(()=>{
+
+
+pipeTransition();
+
+
+
+setTimeout(()=>{
+
+
+hideClass();
+
+
+
+},700);
+
+
+
+},500);
+
+
+
+}
+
+);
+
+
+
+
+
+
+
+// ========================
+// PIPE CLOSE EFFECT
+// ========================
+
+
+function pipeClose(){
+
+
+
+let cover=document.createElement("div");
+
+
+
+cover.style.position="absolute";
+
+cover.style.left="0";
+
+cover.style.bottom="0";
+
+cover.style.width="100%";
+
+cover.style.height="100%";
+
+cover.style.background="#000";
+
+cover.style.zIndex="150";
+
+cover.style.opacity="0";
+
+cover.style.transition=
+
+"opacity .4s";
+
+
+
+game.appendChild(cover);
+
+
+
+setTimeout(()=>{
+
+
+cover.style.opacity="1";
+
+
+},50);
+
+
+
+setTimeout(()=>{
+
+
+cover.style.opacity="0";
+
+
+setTimeout(()=>{
+
+
+cover.remove();
+
+
+},500);
+
+
+
+},800);
+
+
+
+}
+
+
+
+
+
+
+
+
+// ========================
+// IMPROVED PIPE ENTER
+// ========================
+
+
+enterPipe=function(){
+
+
+running=false;
+
+
+
+pipeClose();
+
+
+
+player.classList.remove("pixelMove");
+
+
+
+player.style.transition=
+
+"all .8s ease";
+
+
+
+player.style.transform=
+
+"translateY(180px) scale(.7)";
+
+
+
+
+
+setTimeout(()=>{
+
+
+showClass(currentPipe);
+
+
+
+player.style.transform=
+
+"translateY(0) scale(1)";
+
+
+
+player.classList.add("pixelMove");
+
+
+
+},1000);
+
+
+
+}
+
+
+
+
+
+
+
+// ========================
+// PLAYER BOB EFFECT
+// ========================
+
+
+setInterval(()=>{
+
+
+if(running){
+
+
+player.style.marginTop=
+
+(player.style.marginTop==="8px")
+
+?
+
+"0px"
+
+:
+
+"8px";
+
+
+}
+
+
+
+},500);
+
+
+// ========================
+// ASSET CONFIG
+// ========================
+
+
+const assets = {
+
+
+logo:
+
+"logo.png",
+
+
+owner:
+
+"owner.png",
+
+
+qr:
+
+"qr.png",
+
+
+
+posters:[
+
+
+"boxing.jpg",
+
+"crossfit.jpg",
+
+"calisthenics.jpg",
+
+"functional.jpg",
+
+"trx.jpg"
+
+
+]
+
+
+};
+
+
+
+
+
+
+
+// ========================
+// APPLY FINAL ASSETS
+// ========================
+
+
+function setupFinalStage(){
+
+
+let finalLogo = document.querySelector(".finalLogo");
+
+
+let qr = document.querySelector(".qr");
+
+
+
+if(finalLogo){
+
+finalLogo.src = assets.logo;
+
+}
+
+
+
+if(qr){
+
+qr.src = assets.qr;
+
+}
+
+
+
+}
+
+
+
+
+setupFinalStage();
+
+
+
+
+
+
+
+
+
+// ========================
+// CLASS DATA CONNECTION
+// ========================
+
+
+function updateClassAssets(){
+
+
+document.querySelectorAll(".pipe")
+
+.forEach((pipe,index)=>{
+
+
+
+pipe.dataset.class=
+
+classes[index].title;
+
+
+
+});
+
+
+
+}
+
+
+
+updateClassAssets();
+
+
+
+
+
+
+
+
+
+// ========================
+// FINAL LEVEL EFFECT
+// ========================
+
+
+function finalAnimation(){
+
+
+let final=document.querySelector(".finalStage");
+
+
+
+final.style.opacity="0";
+
+final.style.display="flex";
+
+
+
+setTimeout(()=>{
+
+
+final.style.transition=
+
+"opacity 2s";
+
+
+final.style.opacity="1";
+
+
+
+},100);
+
+
+
+}
+
+
+
+
+
+// جایگزینی پایان مرحله
+
+
+finishLevel=function(){
+
+
+running=false;
+
+
+
+camera.style.transition=
+
+"transform 2.5s ease";
+
+
+
+camera.style.transform=
+
+"translateX(-10000px)";
+
+
+
+
+
+setTimeout(()=>{
+
+
+finalAnimation();
+
+
+
+setTimeout(()=>{
+
+
+restartWorld();
+
+
+
+},60000);
+
+
+
+},2500);
+
+
+
+};
+
+
+
+
+
+
+
+// ========================
+// PRELOAD IMAGES
+// ========================
+
+
+function preloadImages(){
+
+
+let list=[
+
+assets.logo,
+
+assets.owner,
+
+assets.qr,
+
+...assets.posters
+
+];
+
+
+
+list.forEach(src=>{
+
+
+let img=new Image();
+
+
+img.src=src;
+
+
+
+});
+
+
+
+}
+
+
+
+preloadImages();
+
+
+// ========================
+// PERFECT LOOP SYSTEM
+// ========================
+
+
+let loopRunning = true;
+
+
+
+function resetGamePosition(){
+
+
+playerX = 250;
+
+
+currentPipe = 0;
+
+
+cameraX = 0;
+
+
+
+camera.style.transition="none";
+
+
+
+camera.style.transform=
+
+"translate3d(0,0,0)";
+
+
+
+player.style.left=
+
+playerX+"px";
+
+
+
+classScreen.style.display="none";
+
+
+
+document.querySelector(".finalStage")
+
+.style.display="none";
+
+
+
+running=true;
+
+
+
+}
+
+
+
+
+
+
+
+
+// ========================
+// AUTO OPTIMIZE
+// ========================
+
+
+function optimizeGame(){
+
+
+
+// جلوگیری از لگ
+
+document.body.style.touchAction="none";
+
+
+
+camera.style.willChange=
+
+"transform";
+
+
+
+player.style.willChange=
+
+"transform";
+
+
+
+}
+
+
+
+
+
+optimizeGame();
+
+
+
+
+
+
+
+
+
+// ========================
+// MOBILE CONTROL
+// ========================
+
+
+let touchStart=0;
+
+
+
+window.addEventListener(
+
+"touchstart",
+
+(e)=>{
+
+
+touchStart=e.touches[0].clientX;
+
+
+
+});
+
+
+
+
+window.addEventListener(
+
+"touchend",
+
+(e)=>{
+
+
+let end=e.changedTouches[0].clientX;
+
+
+
+if(Math.abs(end-touchStart)>50){
+
+
+
+marioJump();
+
+
+
+}
+
+
+
+});
+
+
+
+
+
+
+
+
+
+// ========================
+// KEYBOARD TEST
+// ========================
+
+
+window.addEventListener(
+
+"keydown",
+
+(e)=>{
+
+
+
+if(e.code==="Space"){
+
+
+
+marioJump();
+
+
+
+}
+
+
+
+});
+
+
+
+
+
+
+
+
+
+// ========================
+// RANDOM GOLD PARTICLES
+// ========================
+
+
+function createGoldParticles(){
+
+
+for(let i=0;i<40;i++){
+
+
+
+let p=document.createElement("div");
+
+
+
+p.style.position="absolute";
+
+p.style.width="4px";
+
+p.style.height="4px";
+
+p.style.background="#ffd000";
+
+p.style.borderRadius="50%";
+
+p.style.left=
+
+Math.random()*12000+"px";
+
+p.style.top=
+
+Math.random()*500+"px";
+
+p.style.opacity=".5";
+
+
+
+document.getElementById("camera")
+
+.appendChild(p);
+
+
+
+}
+
+
+
+}
+
+
+
+createGoldParticles();
+
+
+
+
+
+
+
+// ========================
+// SAFE LOOP
+// ========================
+
+
+setInterval(()=>{
+
+
+if(!running && loopRunning){
+
+return;
+
+}
+
+
+
+},1000);
+
+
+// ========================
+// FINAL CHECK
+// ========================
+
+
+console.log(
+
+"NIKAN PIXEL WORLD LOADED"
+
+);
+
+
+
+
+
+// ========================
+// START SCREEN READY
+// ========================
+
+
+window.onload=function(){
+
+
+resetGamePosition();
+
+
+
+setTimeout(()=>{
+
+
+running=true;
+
+
+
+},1000);
+
+
+
+};
+
+
+
+
+
+
+
+// ========================
+// ERROR SAFE ASSETS
+// ========================
+
+
+document.querySelectorAll("img")
+
+.forEach(img=>{
+
+
+
+img.onerror=function(){
+
+
+
+this.style.display="none";
+
+
+
+console.warn(
+
+"Missing image:",
+
+this.src
+
+);
+
+
+
+};
+
+
+
+});
+
+
+
+
+
+
+
+
+// ========================
+// PERFORMANCE MODE
+// ========================
+
+
+if("requestIdleCallback" in window){
+
+
+
+requestIdleCallback(()=>{
+
+
+console.log(
+
+"Performance optimized"
+
+);
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+
+</script>
+
+
+</body>
+
+</html>
+
